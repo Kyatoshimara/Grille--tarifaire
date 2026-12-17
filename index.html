@@ -134,10 +134,11 @@ min-width:0;
 .tk-seuil{font-size:10px;color:var(--plat);margin-top:3px;line-height:1.3;font-weight:600}
 .tk{font-size:11px;color:var(--text2);margin-bottom:3px}
 .tv{font-size:15px;font-weight:700;color:var(--forbo)}
-.doc-tile{display:block;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
-.doc-tile:hover{border-color:var(--forbo-mid);background:var(--forbo-light)}
-.doc-tv{font-size:13px;font-weight:600;color:var(--forbo-mid);text-decoration:underline}
-.acc-doc-tile{margin-bottom:10px}
+.doc-banner{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:11px 14px;background:var(--forbo-light);border:1px solid var(--forbo-mid);border-radius:var(--rs);text-decoration:none;cursor:pointer;transition:background .15s,box-shadow .15s}
+.doc-banner:hover{background:#d9ecf7;box-shadow:0 2px 8px rgba(0,103,160,.15)}
+.doc-banner-ic{font-size:18px;flex-shrink:0}
+.doc-banner-txt{font-size:13.5px;font-weight:600;color:var(--forbo-dark);text-align:center}
+.acc-doc-banner{margin-top:0;margin-bottom:12px}
 .tv.surcharge{color:#B5451B}
 .tv-base{font-size:11px;color:var(--text3);text-decoration:line-through;margin-top:1px}
 .tv.plat{color:var(--plat)}
@@ -464,7 +465,7 @@ var FICHE_HUB = {
   "__TAPIS__": DOC_TAPIS,
   "__ACCESSOIRES__": DOC_ACCESSOIRES
 };
-function docLinksHTML(famille, gamme){
+function docBannerHTML(famille, gamme){
   // cas particuliers : certains produits sont classés dans la famille Excel
   // "Solutions techniques Industrie" mais relèvent en réalité d'un autre hub Forbo
   var url;
@@ -472,9 +473,9 @@ function docLinksHTML(famille, gamme){
   else if(gamme && gamme.indexOf("SPHERA") === 0) url = DOC_COMPACT_HOMOGENE;
   else url = FICHE_HUB[famille];
   if(!url) return "";
-  return "<a class='ti doc-tile' href='"+esc(url)+"' target='_blank' rel='noopener'>"
-    + "<div class='tk'>📄 Documentation technique</div>"
-    + "<div class='tv doc-tv'>Télécharger</div>"
+  return "<a class='doc-banner' href='"+esc(url)+"' target='_blank' rel='noopener'>"
+    + "<span class='doc-banner-ic'>📄</span>"
+    + "<span class='doc-banner-txt'>Documentation technique</span>"
     + "</a>";
 }
 
@@ -795,9 +796,9 @@ function renderAccessoires(){
       }).join("")
     + "</div>";
 
-  var accDocH = "<a class='ti doc-tile acc-doc-tile' href='"+esc(DOC_ACCESSOIRES)+"' target='_blank' rel='noopener'>"
-    + "<div class='tk'>📄 Documentation technique — Compléments de finition</div>"
-    + "<div class='tv doc-tv'>Télécharger</div>"
+  var accDocH = "<a class='doc-banner acc-doc-banner' href='"+esc(DOC_ACCESSOIRES)+"' target='_blank' rel='noopener'>"
+    + "<span class='doc-banner-ic'>📄</span>"
+    + "<span class='doc-banner-txt'>Documentation technique — Compléments de finition</span>"
     + "</a>";
 
   el.innerHTML = accDocH + filtersH + visibleGroups.map(function(g){
@@ -851,7 +852,7 @@ function renderCoral(){
       ? "<div class='ti'><div class='tk'>Tarif unique</div><div class='tv'>"+it.prix.toFixed(2)+" €</div></div>"
       : (it.paliers || []).map(function(p){
           return "<div class='ti'><div class='tk'>"+esc(p.label)+"</div><div class='tv'>"+p.prix.toFixed(2)+" €</div></div>";
-        }).join("")) + docLinksHTML("__TAPIS__");
+        }).join(""));
     var eH = (it.eco && it.eco > 0)
       ? "<div class='eco'>♻️ Éco-participation : "+it.eco.toFixed(4)+" € / "+esc(it.unite)+"</div>"
       : "";
@@ -872,6 +873,7 @@ function renderCoral(){
       +"<div class='cd'>"
       +"<div class='tl'>Tarifs Coral 2027</div>"
       +"<div class='tg'>"+tH+"</div>"
+      +docBannerHTML("__TAPIS__")
       +eH+noteH
       +"</div></div>";
   }).join("");
@@ -921,7 +923,7 @@ function renderNuway(){
     var firstPrice = paliers.length ? paliers[0].prix : null;
     var tH = paliers.map(function(p){
       return "<div class='ti'><div class='tk'>"+esc(p.label)+"</div><div class='tv'>"+p.prix.toFixed(2)+" €</div></div>";
-    }).join("") + docLinksHTML("__TAPIS__");
+    }).join("");
     var metaBits = [];
     if(it.insert) metaBits.push(it.insert);
     if(it.epaisseur) metaBits.push(it.epaisseur+" mm");
@@ -948,6 +950,7 @@ function renderNuway(){
       +"<div class='cd'>"
       +"<div class='tl'>Tarifs Nuway 2027</div>"
       +"<div class='tg'>"+tH+"</div>"
+      +docBannerHTML("__TAPIS__")
       +eH
       +"</div></div>";
   }).join("");
@@ -1030,7 +1033,7 @@ function render(){
         +"<div class='tv"+(isPlat?" plat":"")+"'>"+base.toFixed(2)+" €</div>"
         +seuilH
         +"</div>";
-    }).join("") + docLinksHTML(p.famille, p.gamme);
+    }).join("");
 
     var eH = (p.eco && p.eco > 0)
       ? "<div class='eco'>♻️ Éco-participation : "+p.eco.toFixed(4)+" € / "+esc(p.unite)+"</div>"
@@ -1104,6 +1107,7 @@ function render(){
       +"<div class='cd'>"
       +"<div class='tl'>Paliers tarifaires 2027</div>"
       +"<div class='tg'>"+tH+"</div>"
+      +docBannerHTML(p.famille, p.gamme)
       +eH+noteH+cpvH+collesH
       +"</div></div>";
   }).join("");
