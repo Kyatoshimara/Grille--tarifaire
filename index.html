@@ -142,7 +142,7 @@ min-width:0;
 .tv.surcharge{color:#B5451B}
 .tv-base{font-size:11px;color:var(--text3);text-decoration:line-through;margin-top:1px}
 .tv.plat{color:var(--plat)}
-.eco{margin-top:8px;font-size:12px;color:var(--text2);padding:6px 10px;background:var(--forbo-light);border-radius:var(--rs);display:inline-flex;align-items:center;gap:5px}
+.eco{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:11px 14px;background:#EAF5EA;border:1px solid #B4D9B4;border-radius:var(--rs);font-size:13.5px;font-weight:600;color:#2F6B2F;text-align:center}
 .note{margin-top:6px;font-size:11.5px;color:var(--text3);font-style:italic}
 .colles-section{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
 .colles-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:#0067A0;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:5px}
@@ -873,8 +873,9 @@ function renderCoral(){
       +"<div class='cd'>"
       +"<div class='tl'>Tarifs Coral 2027</div>"
       +"<div class='tg'>"+tH+"</div>"
+      +eH
       +docBannerHTML("__TAPIS__")
-      +eH+noteH
+      +noteH
       +"</div></div>";
   }).join("");
 
@@ -950,8 +951,8 @@ function renderNuway(){
       +"<div class='cd'>"
       +"<div class='tl'>Tarifs Nuway 2027</div>"
       +"<div class='tg'>"+tH+"</div>"
-      +docBannerHTML("__TAPIS__")
       +eH
+      +docBannerHTML("__TAPIS__")
       +"</div></div>";
   }).join("");
 
@@ -969,7 +970,7 @@ function renderNuway(){
 
 function firstVal(t){
   var ks = Object.keys(t);
-  for(var i=0;i<ks.length;i++){ if(t[ks[i]] !== null && t[ks[i]] !== undefined) return t[ks[i]]; }
+  for(var i=0;i<ks.length;i++){ if(ks[i].indexOf("PLATINIUM") === 0) continue; if(t[ks[i]] !== null && t[ks[i]] !== undefined) return t[ks[i]]; }
   return null;
 }
 
@@ -1017,6 +1018,7 @@ function render(){
     var cpvPrice = (activeCPV && activeCPV.items[p.ref] !== undefined) ? activeCPV.items[p.ref] : null;
 
     var tH = Object.keys(p.tarifs).filter(function(k){
+      if(k.indexOf("PLATINIUM") === 0) return false;
       return p.tarifs[k] !== null && p.tarifs[k] !== undefined;
     }).map(function(k){
       var base = p.tarifs[k];
@@ -1098,7 +1100,6 @@ function render(){
       +"<span class='badge bf'>"+esc(p.famille)+"</span>"
       +"<span class='badge br'>"+esc(p.ref)+"</span>"
       +(p.unite!=="M2" ? "<span class='badge bu'>"+esc(p.unite)+"</span>" : "")
-      +(hasPlatinium ? "<span class='badge bplat'>PLATINIUM</span>" : "")
       +"</div></div>"
       +"<div class='cp'>"+pH+"</div>"
       +"<svg class='cc' fill='none' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2'>"
@@ -1107,8 +1108,9 @@ function render(){
       +"<div class='cd'>"
       +"<div class='tl'>Paliers tarifaires 2027</div>"
       +"<div class='tg'>"+tH+"</div>"
+      +eH
       +docBannerHTML(p.famille, p.gamme)
-      +eH+noteH+cpvH+collesH
+      +noteH+cpvH+collesH
       +"</div></div>";
   }).join("");
 
