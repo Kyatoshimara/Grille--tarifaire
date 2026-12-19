@@ -68,6 +68,10 @@ main{max-width:980px;margin:0 auto;padding:24px;overflow-y:auto}
 .qg-btn-acc{color:var(--plat);border-color:rgba(0,103,160,.35)}
 .qg-btn-acc:hover{border-color:var(--plat);background:var(--plat-light)}
 .qg-btn-acc.on{background:var(--plat);border-color:var(--plat);color:#fff}
+.qg-btn-flotex{display:block;box-sizing:border-box;text-decoration:none;color:#B4540A;border-color:#E8A66A;background:#FFF4E8}
+.qg-btn-flotex:hover{border-color:#D9822B;background:#FFE6CC;color:#8F4107}
+.qg-btn-entretien{display:block;box-sizing:border-box;text-decoration:none;color:#0B6B63;border-color:#7CC4BC;background:#E8F6F4}
+.qg-btn-entretien:hover{border-color:#3FA59B;background:#D3EEEA;color:#07514B}
 .acc-standalone{display:flex;flex-direction:column;gap:8px}
 .acc-group{margin-bottom:22px}
 .acc-group-title{font-size:13px;font-weight:700;color:var(--plat);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--plat-light);display:flex;align-items:center;gap:8px}
@@ -661,6 +665,24 @@ function buildQuickGammes(){
   nuwayBtn.textContent = "Nuway";
   nuwayBtn.onclick = toggleNuway;
   el.appendChild(nuwayBtn);
+
+  var flotexLink = document.createElement("a");
+  flotexLink.className = "qg-btn qg-btn-flotex";
+  flotexLink.id = "qg-raccord-flotex";
+  flotexLink.href = "https://forbo.blob.core.windows.net/forbodocuments/3fb70d97-d946-4c73-9d34-72ada6d84ec8/Flotex_raccords_LRV_NCS_UPEC_07072026.pdf";
+  flotexLink.target = "_blank";
+  flotexLink.rel = "noopener";
+  flotexLink.textContent = "Raccord Flotex";
+  el.appendChild(flotexLink);
+
+  var entretienLink = document.createElement("a");
+  entretienLink.className = "qg-btn qg-btn-entretien";
+  entretienLink.id = "qg-entretien-sols";
+  entretienLink.href = "https://media.forbo.com/forbodocuments/763626/brochure_entretien_des_sols.pdf";
+  entretienLink.target = "_blank";
+  entretienLink.rel = "noopener";
+  entretienLink.textContent = "Entretien des sols";
+  el.appendChild(entretienLink);
 }
 
 function toggleQuickGamme(name){
