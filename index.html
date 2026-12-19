@@ -72,6 +72,10 @@ main{max-width:980px;margin:0 auto;padding:24px;overflow-y:auto}
 .qg-btn-flotex:hover{border-color:#D9822B;background:#FFE6CC;color:#8F4107}
 .qg-btn-entretien{display:block;box-sizing:border-box;text-decoration:none;color:#0B6B63;border-color:#7CC4BC;background:#E8F6F4}
 .qg-btn-entretien:hover{border-color:#3FA59B;background:#D3EEEA;color:#07514B}
+.qg-btn-visu{display:block;box-sizing:border-box;text-decoration:none;color:#5B3FA0;border-color:#B7A6E0;background:#F1ECFB}
+.qg-btn-visu:hover{border-color:#8A6FCB;background:#E4DBF7;color:#44307D}
+.qg-btn-broch{display:block;box-sizing:border-box;text-decoration:none;color:#8A6A00;border-color:#E3CB6A;background:#FFF9DB}
+.qg-btn-broch:hover{border-color:#C9A92B;background:#FFF1B0;color:#6B5200}
 .acc-standalone{display:flex;flex-direction:column;gap:8px}
 .acc-group{margin-bottom:22px}
 .acc-group-title{font-size:13px;font-weight:700;color:var(--plat);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--plat-light);display:flex;align-items:center;gap:8px}
@@ -683,6 +687,24 @@ function buildQuickGammes(){
   entretienLink.rel = "noopener";
   entretienLink.textContent = "Entretien des sols";
   el.appendChild(entretienLink);
+
+  var visuLink = document.createElement("a");
+  visuLink.className = "qg-btn qg-btn-visu";
+  visuLink.id = "qg-floorvisualizer";
+  visuLink.href = "https://floorvisualizer-business.forbo.com/gallery.do";
+  visuLink.target = "_blank";
+  visuLink.rel = "noopener";
+  visuLink.textContent = "Floor Visualizer";
+  el.appendChild(visuLink);
+
+  var brochLink = document.createElement("a");
+  brochLink.className = "qg-btn qg-btn-broch";
+  brochLink.id = "qg-brochures";
+  brochLink.href = "https://www.forbo.com/flooring/fr-fr/nos-books/p9itbs";
+  brochLink.target = "_blank";
+  brochLink.rel = "noopener";
+  brochLink.textContent = "Brochures et catalogues";
+  el.appendChild(brochLink);
 }
 
 function toggleQuickGamme(name){
